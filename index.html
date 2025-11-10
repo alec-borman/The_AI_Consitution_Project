@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Constitution AI Project</title>
+    <!-- Load Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Using Inter for UI and IBM Plex Mono for annotations -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <script>
+        // Configure Tailwind to use the loaded fonts
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Apply the sans-serif font to the body */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* slate-900 */
+        }
+        /* Style for expert annotations (from previous version) */
+        .expert-annotation {
+            font-family: 'IBM Plex Mono', 'monospace';
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-300 antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 w-full backdrop-blur-lg bg-slate-900/80 border-b border-slate-700">
+        <div class="container mx-auto max-w-6xl px-4 py-4">
+            <nav class="flex justify-between items-center">
+                <a href="#home" class="text-xl font-bold text-white flex items-center gap-2">
+                    <svg class="w-7 h-7 text-sky-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                    </svg>
+                    The <span class="text-sky-400">Constitution AI</span> Project
+                </a>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#mission" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Our Mission</a>
+                    <a href="#constitution" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">The Constitution</a>
+                    <a href="#get-involved" class="text-sm font-medium text-white bg-sky-600 hover:bg-sky-500 px-4 py-2 rounded-md transition-colors">Get Involved</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative py-32 sm:py-48 min-h-[60vh] flex items-center">
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 opacity-80"></div>
+            <div class="container mx-auto max-w-6xl px-4 relative z-10 text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+                    Codifying Trust in Artificial Intelligence.
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+                    The Constitution AI Project is a non-profit initiative dedicated to developing, promoting, and implementing a global, open-source framework for safe, accountable, and human-centric AI.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#constitution" class="px-8 py-3 text-lg font-semibold text-white bg-sky-600 hover:bg-sky-500 rounded-lg shadow-lg transition-all transform hover:scale-105">
+                        Read the Model Constitution
+                    </a>
+                    <a href="#get-involved" class="px-8 py-3 text-lg font-semibold text-white bg-slate-700 hover:bg-slate-600 rounded-lg shadow-lg transition-all transform hover:scale-105">
+                        Join Our Mission
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Mission Section -->
+        <section id="mission" class="py-24 sm:py-32 bg-slate-900">
+            <div class="container mx-auto max-w-4xl px-4 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Our Mission</h2>
+                <p class="text-xl text-sky-300 mb-8 italic">
+                    "To move beyond ethical platitudes and provide the world with a practical, auditable, and enforceable standard for trustworthy AI."
+                </p>
+                <p class="text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto">
+                    We believe that AI safety and innovation are not opposing forces. True progress requires a foundation of trust. Our mission is to build that foundation by providing a 'gold standard' constitutional framework that organizations, developers, and policymakers can adopt, adapt, and implement to ensure artificial intelligence is built and deployed in service of humanity.
+                </p>
+            </div>
+        </section>
+
+        <!-- The Constitution Section -->
+        <section id="constitution" class="py-24 sm:py-32 bg-slate-800/50">
+            <!-- This container holds the original, formatted constitution -->
+            <div class="container mx-auto max-w-4xl px-4">
+                <h1 class="text-3xl sm:text-4xl font-bold text-white mb-10 border-b border-slate-700 pb-4">
+                    Model AI Constitution
+                </h1>
+                
+                <!-- This div contains the formatted constitution -->
+                <div class="space-y-8">
+
+                    <!-- Article I -->
+                    <article>
+                        <h2 class="text-2xl font-bold text-white mt-12 mb-6 pb-2 border-b border-slate-700">Article I: Foundational Principles & Prohibitions</h2>
+                        
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 1.1: Unacceptable Risks (Prohibitions)</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">The development, procurement, or deployment of AI systems designed for, or having the primary effect of, the following purposes is strictly and unequivocally prohibited:</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1"><strong class="text-white">Cognitive Behavioural Manipulation:</strong> Systems that deploy subliminal, manipulative, or deceptive techniques to materially distort a person’s or a specific vulnerable group's behavior in a manner that causes or is likely to cause harm.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1"><strong class="text-white">Social Scoring:</strong> Systems that classify, evaluate, or score individuals or groups based on their social behavior, socio-economic status, or personal characteristics, where such scoring leads to detrimental or unfavorable treatment.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1"><strong class="text-white">Indiscriminate Biometric Surveillance:</strong> Systems that engage in the untargeted scraping of facial images or other biometric data from the internet or public-access (CCTV) footage to create or expand biometric identification databases.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(d)</span>
+                                    <p class="flex-1"><strong class="text-white">Emotion Recognition in Sensitive Contexts:</strong> Systems used to infer emotions or mental states of individuals in the contexts of employment and educational institutions.</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This is the Constitution's "hard firewall" and a core component of a 100-point framework (Pillar 1.2). It is non-negotiable. It moves beyond vague ethical suggestions by establishing "red lines" derived directly from the "Unacceptable Risk" category of the EU AI Act. This provides immediate, unambiguous legal and ethical clarity to all developers and partners. A "100-point" framework does not "weigh" these risks; it eliminates them from the organization's activities.</p>
+                            </blockquote>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 1.2: Core Principles</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">All AI systems not prohibited by Section 1.1 shall be designed, deployed, and governed in accordance with the following seven core principles:</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1"><strong class="text-white">Human-Centricity & Dignity:</strong> AI systems shall serve humanity. They must respect, protect, and promote internationally recognized human rights, fundamental freedoms, and human dignity.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1"><strong class="text-white">Fairness & Non-Discrimination:</strong> AI systems shall be designed to treat all individuals and groups equitably and to actively mitigate and avoid "unfair bias". Systems shall not perpetuate or exacerbate discriminatory biases.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1"><strong class="text-white">Transparency & Explainability:</strong> The operation of AI systems shall be transparent. Technical "Explainability" (XAI) shall be provided to operators, and simple "Transparency" shall be provided to end-users, ensuring they know when they are interacting with an AI.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(d)</span>
+                                    <p class="flex-1"><strong class="text-white">Robustness, Safety, & Security:</strong> AI systems shall be safe, secure, and robust throughout their entire lifecycle. They must function appropriately for their intended use and be resilient against attacks or conditions that could cause harm.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(e)</span>
+                                    <p class="flex-1"><strong class="text-white">Privacy & Data Governance:</strong> AI systems shall comply with all privacy laws and be "built with privacy by design". Data governance must ensure training, validation, and testing datasets are "relevant, sufficiently representative and, to the best extent possible, free of errors and complete".</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(f)</span>
+                                    <p class="flex-1"><strong class="text-white">Accountability & Human Oversight:</strong> Mechanisms shall be in place to ensure human oversight, responsibility, and accountability for AI systems and their outcomes. AI systems shall not be the final authority on decisions that "produce legal effects".</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(g)</span>
+                                    <p class="flex-1"><strong class="text-white">Sustainability & Environmental Flourishing:</strong> AI systems shall be designed, trained, and operated to promote sustainable development. Their full environmental, societal, and economic impact must be assessed to ensure they contribute to "environment and ecosystem flourishing".</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This section codifies the global consensus identified in Pillar 1.1 and its corresponding table. It synthesizes the core principles from the world's most critical intergovernmental (OECD, UNESCO) and corporate (Microsoft, Google, Meta) frameworks. Crucially, it includes "Sustainability & Environmental Flourishing," a principle central to the UNESCO framework and EU guidelines that is often missed in corporate-only documents. This makes the framework more comprehensive and future-facing.</p>
+                            </blockquote>
+                        </section>
+                    </article>
+
+                    <!-- Article II -->
+                    <article>
+                        <h2 class="text-2xl font-bold text-white mt-16 mb-6 pb-2 border-b border-slate-700">Article II: Governance & Oversight Structure</h2>
+                        
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 2.1: The AI Risk Management Office (ARMO)</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">There shall be established an AI Risk Management Office (ARMO), an operational body whose charter is to implement this Constitution. The ARMO shall be responsible for:</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">Operationalizing the National Institute of Standards and Technology (NIST) AI Risk Management Framework (RMF) across the full AI lifecycle.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">Executing the core functions of Govern, Map, Measure, and Manage for all AI projects.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1">Conducting and documenting all required risk assessments, including the "Human Impact Scorecard" (Art. 3.3), and preparing compliance reports for the AI Review Board.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(d)</span>
+                                    <p class="flex-1">Maintaining the central AI Model Registry (Art. 5.1).</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This is the "engine" of the governance system (Pillar 2.1). It creates the operational "do-ers." It avoids ambiguity by not asking the ARMO to "invent" a process. It mandates the "gold standard" NIST AI RMF as its operational charter. This makes the ARMO's role immediately clear, auditable, and aligned with best practices. It clearly defines the ARMO's relationship to the AIRB: the ARMO prepares compliance, and the AIRB adjudicates it. This is the first step in our "separation of powers."</p>
+                            </blockquote>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 2.2: The AI Review Board (AIRB)</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">There shall be established an independent, cross-functional AI Review Board (AIRB), which shall serve as the primary internal enforcement and adjudication body of this Constitution.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">The AIRB's composition and procedures shall be modeled on medical Institutional Review Boards (IRBs) / Independent Ethics Committees (IECs).</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1">The AIRB is vested with <strong class="text-white">binding authority</strong> to review, audit, and:</p>
+                                    <ul class="list-none space-y-2 pl-6 mt-2">
+                                        <li class="flex items-start"><span class="mr-2 text-slate-400">i.</span><p>Approve;</p></li>
+                                        <li class="flex items-start"><span class="mr-2 text-slate-400">ii.</span><p>Require Modification To; or</p></li>
+                                        <li class="flex items-start"><span class="mr-2 text-slate-400">iii.</span><p>Disapprove (Halt)</p></li>
+                                    </ul>
+                                    <p class="flex-1 mt-2">any High-Risk AI System (Art. 3.2) prior to deployment.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(d)</span>
+                                    <p class="flex-1">The AIRB shall be a "multidisciplinary team" composed of, at minimum: senior representatives from Legal, Ethics, Privacy, and Cybersecurity; senior Technical AI Experts; and at least one <strong class="text-white">external member</strong> representing impacted communities or civil society.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(e)</span>
+                                    <p class="flex-1">The AIRB shall have the authority to investigate all reported "serious incidents" (Art. 6.3) and impose the internal consequences defined in Article VI.</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This is the "internal check" and the "teeth" of the governance system (Pillar 2.2). This Article solves the "toothless ethics board" problem. Modeling it on the IRB is a critical step, as the IRB model is legally established for governing high-risk human-centric research. The mandate in Section 2.2(c) for binding authority is the most important part. It gives the AIRB real power to halt a product launch, a power that advisory-only committees lack. Section 2.2(d) mandates a "cross-functional" and "multidisciplinary" composition, including an external member, to prevent groupthink and "capture" by internal development priorities.</p>
+                            </blockquote>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 2.3: Multi-Stakeholder Forum</h3>
+                             <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">A Multi-StakeHolder Forum shall be convened on a regular basis to provide external perspectives on this Constitution and its implementation.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">This Forum shall include partners from academia, civil society, and impacted communities.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1">The Forum shall provide external review of the organization's adherence to "inclusive research and design" and shall be a primary participant in the "Collective Constitutional AI" amendment process (Art. 8.2).</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This is the "external link" (Pillar 2.3). It ensures governance is not a purely internal "echo chamber". It formalizes engagement with the outside world, building public trust and accountability. It creates the body that will be necessary to execute the advanced "Collective Constitutional AI" amendment process in Article VIII.sThis architecture is interconnected.</p>
+                            </blockquote>
+                        </section>
+                    </article>
+
+                    <!-- Article III -->
+                    <article>
+                        <h2 class="text-2xl font-bold text-white mt-16 mb-6 pb-2 border-b border-slate-700">Article III: Risk Classification & Management Framework</h2>
+                        
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 3.1: Risk Tiers</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">All AI systems shall be classified by the ARMO, and confirmed by the AIRB, into one of four risk tiers:</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1"><strong class="text-white">Unacceptable Risk:</strong> As defined in Art. I, Sec 1.1. These systems are prohibited.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1"><strong class="text-white">High-Risk:</strong> AI systems as defined in Art. 3.2. These systems are subject to the full mandates of this Constitution.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1"><strong class="text-white">Limited-Risk:</strong> AI systems that pose a risk of manipulation or deception (e.g., chatbots, deepfakes). These systems are subject to the transparency obligations of Art. 5.3.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(d)</span>
+                                    <p class="flex-1"><strong class="text-white">Minimal-Risk:</strong> All other AI systems (e.g., spam filters, AI-enabled video games). These systems are largely unregulated by this Constitution.</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This Article directly adopts the risk-based approach of the EU AI Act. This is the emerging global standard. This approach is efficient. It focuses 90% of the governance burden (the "heavy" mandates in Articles IV, VI, and VII) only on the "High-Risk" category, leaving "Minimal-Risk" systems (the vast majority) "largely left unregulated" to innovate freely. This "funnel" is the core operational mechanism of the entire constitution.</p>
+                            </blockquote>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 3.2: High-Risk Systems (Definition)</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">An AI system shall be classified as <strong class="text-white">High-Risk</strong> if it is intended to be used as a safety component of a product, or if it is used in one of the following domains:</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">Biometric identification and categorization of natural persons;</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">Management and operation of critical infrastructure;</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1">Education and vocational training (e.g., scoring exams, admissions);</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(d)</span>
+                                    <p class="flex-1">Employment, workers management, and access to self-employment (e.g., "CV-scanning tool that ranks job applicants");</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(e)</span>
+                                    <p class="flex-1">Access to essential private and public services and benefits (e.g., credit scoring, loan determinations);</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(f)</span>
+                                    <p class="flex-1">Law enforcement, migration, asylum, and border control;</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(g)</span>
+                                    <p class="flex-1">Administration of justice and democratic processes.</p>
+                                </li>
+                            </ul>
+                            <p class="mt-6 text-slate-300 leading-relaxed">A High-Risk AI System is subject to the "Human Impact Scorecard" (Art. 3.3), the "Technical Assurance Mandate" (Art. IV), and the "Right to Redress" (Art. VI).</p>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This section provides a clear, non-ambiguous definition of "High-Risk," drawing its categories directly from the EU AI Act's Annex III. Section 3.2(d) and (e) are critical, as they cover the most common corporate use-cases that generate significant legal and ethical risk (e.g., hiring and credit). The final sentence is the "switch." It explicitly links this classification to the Constitution's most powerful requirements.</p>
+                            </blockquote>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 3.3: Human Flourishing Impact Assessment</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">Prior to development, all proposed High-Risk AI Systems must undergo and complete a "Human Flourishing Impact Assessment."</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">This assessment shall be based on the <strong class="text-white">"Capabilities Approach"</strong>, a framework for assessing impact on human flourishing and well-being.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1">The assessment shall be documented in a <strong class="text-white">"Human Impact Scorecard"</strong> that includes both qualitative and quantitative metrics measuring the system's potential impact on the central human capabilities (e.g., Bodily Health, Practical Reason, Affiliation).</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(d)</span>
+                                    <p class="flex-1">This Scorecard is a mandatory component of the project's submission to the AIRB for approval.</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This is the operational codification of Pillar 1.3, one of the most advanced concepts in this framework. It replaces a vague "ethics" check with a "precise, quantitative assessment of AI's human impacts". It forces developers, at the design phase, to move beyond FATE (Fairness, Accountability, etc.) and to ask a deeper question: "Does this product actually help people flourish, and how can we prove it?". This mandate for a "Human Impact Scorecard" based on Nussbaum's "Capabilities Approach" is a hallmark of a "100-point" constitution.</p>
+                            </blockquote>
+                        </section>
+                    </article>
+
+                    <!-- Article IV -->
+                    <article>
+                        <h2 class="text-2xl font-bold text-white mt-16 mb-6 pb-2 border-b border-slate-700">Article IV: The Technical Assurance Mandate (Defense-in-Depth)</h2>
+                        <p class="mb-6 text-slate-300 leading-relaxed">All High-Risk AI Systems shall adhere to the following 4-Layer "Defense-in-Depth" assurance protocol. Failure to document adherence to this Article shall result in a "presumption of fault" (Art. 6.2).</p>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 4.1: Layer 1 (Design) - Risk Mapping & Data Governance</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">All High-Risk systems shall, prior to development:</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">Complete the <strong class="text-white">NIST AI RMF (Map & Measure)</strong> functions to identify and document all contextual, algorithmic, data, and operational risks.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">Implement <strong class="text-white">Data Governance</strong> protocols ensuring all training, validation, and testing datasets are "relevant, sufficiently representative and... free of errors and complete" per the EU AI Act standard.</p>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 4.2: Layer 2 (Verification) - Formal Assurance & The "Arbiter of Reason" Architecture</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">All High-Risk AI Systems shall be designed to address the "silent failure" and "black box" problem:</p>
+                             <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1"><strong class="text-white">"Arbiter of Reason" Architecture:</strong> Systems shall, where technically feasible, be designed to functionally separate the <strong class="text-white">"Engine of Intuition"</strong> (the probabilistic, pattern-recognition component) from an <strong class="text-white">"Arbiter of Reason"</strong> (a verifiable, rules-based, or logic-based component). The Arbiter shall check, validate, or constrain the Engine's output before it can cause a high-risk action.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1"><strong class="text-white">Formal Verification:</strong> For all safety-critical components (e.g., in autonomous systems), <strong class="text-white">Formal Methods</strong> shall be used to prove, with mathematical guarantees, that the component satisfies defined safety, fairness, and robustness properties.</p>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 4.3: Layer 3 (Validation) - Independent Audit & Adversarial Red Teaming</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">Prior to deployment, all High-Risk systems must be validated by parties other than the development team:</p>
+                             <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1"><strong class="text-white">Independent Third-Party Auditing:</strong> The system shall undergo and pass a comprehensive audit by a qualified, independent third party. The audit shall assess, at minimum, data quality, bias, fairness, efficacy, security, and regulatory compliance.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1"><strong class="text-white">Holistic AI Red Teaming:</strong> The system shall be subjected to continuous, holistic AI red teaming. This red teaming must be adversarial, non-technical as well as technical, and designed to discover <strong class="text-white">novel</strong> failure modes and societal harms not captured by standard benchmarks.</p>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 4.4: Layer 4 (Runtime) - Continuous Monitoring & Runtime Assurance</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">All deployed High-Risk systems shall be subject to post-deployment assurance:</p>
+                             <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1"><strong class="text-white">Continuous Monitoring:</strong> The system shall be instrumented with real-time dashboards to monitor for performance degradation, data drift, and bias anomalies.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1"><strong class="text-white">Runtime Verification:</strong> Where feasible for safety-critical systems, a <strong class="text-white">"Runtime Verification"</strong> monitor shall be implemented to create a "provably safe envelope". This monitor shall observe the AI's behavior and have the power to apply a "safety intervention" to block any action that would violate a formally-defined safety property.</p>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                            <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                            <p class="text-slate-300 text-sm leading-relaxed">This Article is the technical "core" of the Constitution (Pillar 3). It translates the abstract principle of "Safety" into a concrete, 4-layer engineering mandate. It creates a "Defense-in-Depth" strategy, acknowledging that any single layer (e.g., "auditing" alone) is insufficient. Section 4.2 is the most advanced part. The "Arbiter of Reason" architecture and the mandate for Formal Verification are "100-point" requirements. They are the only known methods to provide mathematical guarantees of safety, moving beyond the "hope" of statistical testing. Section 4.4 is also critical. It recognizes that risk does not end at deployment. The mandate for Continuous Monitoring and Runtime Verification ensures the system remains safe as the real world changes around it. The preamble to this Article links it directly to Article VI, creating the legal "teeth." Failure to follow this 4-layer protocol is the definition of "fault" (Art. 6.2).</p>
+                        </blockquote>
+                    </article>
+
+                    <!-- Article V -->
+                    <article>
+                        <h2 class="text-2xl font-bold text-white mt-16 mb-6 pb-2 border-b border-slate-700">Article V: Data, Transparency, & Explainability</h2>
+                        
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 5.1: AI Model & Data Registry</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">The ARMO shall maintain a comprehensive AI Model Registry. For all High-Risk systems, this registry shall include, as part of its "technical documentation":</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">The sources, lineage, and "data governance" process for its training, validation, and testing datasets.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">The "Human Impact Scorecard" (Art. 3.3).</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1">The results of all audits and red teaming (Art. 4.3).</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(d)</span>
+                                    <p class="flex-1">The results of all formal verification and runtime monitoring (Art. 4.2, 4.4).</p>
+                                </li>
+                                 <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(e)</span>
+                                    <p class="flex-1">A clear "Transparency Note" explaining the model's purpose, capabilities, and limitations.</p>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 5.2: Technical Explainability (XAI)</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">For all High-Risk systems, mechanisms for "Explainable AI" (XAI) shall be implemented to a standard appropriate for the context. This includes providing technically meaningful explanations of system outputs to internal operators, auditors, and the AIRB to enable meaningful human oversight and audit.</p>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 5.3: Public Transparency</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">For all Limited-Risk systems (e.g., chatbots, generative AI media), the system must ensure that end-users "are aware that they are interacting with AI".</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">For all High-Risk systems, the "Transparency Note" (Art. 5.1e) shall be made available to users and regulators to explain the system's logic and capabilities in accessible language.</p>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                            <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                            <p class="text-slate-300 text-sm leading-relaxed">This Article operationalizes the core principle of "Transparency". It "Defense-in-Depth" a crucial distinction:
+                            <br><br>
+                            <strong class="text-white not-italic">Section 5.2 (XAI):</strong> This is technical explainability, for experts. It refers to the methods (like LIME, SHAP, or formal proofs) that allow an auditor or operator to understand why a model made a specific decision.
+                            <br><br>
+                            <strong class="text-white not-italic">Section 5.3 (Transparency):</strong> This is public-facing transparency, for users. It is a simple notice ("you are talking to a bot") or a simple, accessible "Transparency Note".
+                            <br><br>
+                            A 100-point framework mandates both. Many frameworks confuse the two, demanding technical XAI for users (which is impossible) or offering simple transparency to auditors (which is insufficient). This Article mandates the right "explanation... to the right person in the right way". Section 5.1 creates the "paper trail." The AI Model Registry is the central, auditable logbook that makes enforcement of this Constitution possible.
+                            </p>
+                        </blockquote>
+                    </article>
+
+                    <!-- Article VI -->
+                    <article>
+                        <h2 class="text-2xl font-bold text-white mt-16 mb-6 pb-2 border-b border-slate-700">Article VI: Rights, Redress, & Liability</h2>
+                        
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 6.1: Right to Human Intervention & Contest</h3>
+                             <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">Any individual subject to a decision by a High-Risk AI System "which produces legal effects... or similarly significantly affects him or her" (Art. 3.2e-g) shall have the right "not to be subject to a decision based solely on automated processing".</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">This right shall include, at minimum:</p>
+                                    <ul class="list-none space-y-2 pl-6 mt-2">
+                                        <li class="flex items-start"><span class="mr-2 text-slate-400">i.</span><p>The right to be clearly informed that such a decision was made;</p></li>
+                                        <li class="flex items-start"><span class="mr-2 text-slate-400">ii.</span><p>The right to "obtain human intervention on the part of the controller";</p></li>
+                                        <li class="flex items-start"><span class="mr-2 text-slate-400">iii.</span><p>The right to "express his or her point of view" to that human intervenor;</p></li>
+                                        <li class="flex items-start"><span class="mr-2 text-slate-400">iv.</span><p>The right to "contest the decision" and receive a meaningful, reasoned response.</p></li>
+                                    </ul>
+                                </li>
+                                 <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1">This shall be supplemented by the "right to explanation of individual decision-making" for all High-Risk systems.</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This is the codification of Pillar 4.2. It grants enforceable rights to individuals. This Article moves beyond corporate platitudes and creates a mechanism for redress. It directly codifies the rights from GDPR Article 22 and expands them by linking to the EU AI Act's "right to explanation". This is a critical, non-negotiable component of any framework that claims to be "human-centric."</p>
+                            </blockquote>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 6.2: Presumption of Fault & Liability</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">This Constitution rejects the "black box" defense for AI-induced harm.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">Where a deployed High-Risk AI System causes harm, <strong class="text-white">fault shall be presumed</strong> on the part of the organization.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1">This presumption may be rebutted. The burden of proof lies with the ARMO and the development team to demonstrate, through the documentation in the AI Model Registry (Art. 5.1), that they adhered <strong class="text-white">in full</strong> to the "Technical Assurance Mandate" (Article IV).</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(d)</span>
+                                    <p class="flex-1">Failure to provide such proof shall be conclusive evidence of fault, and the AIRB shall impose a Tier 2 Violation (Art. 6.4).</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This is the central enforcement mechanism of the Constitution (Pillar 4.3). It proactively internalizes the "presumption of fault" (or "presumption of causality") from the EU's AI Liability Directive (AILD). This Article is what makes Article IV (Technical Assurance) binding. It creates a powerful, unavoidable incentive for development teams to actually do the formal verification, auditing, and monitoring required. It clarifies the internal chain of liability: "fault" is not "the AI messed up"; "fault" is "the humans failed to follow the assurance process." This is auditable and enforceable.</p>
+                            </blockquote>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 6.3: Incident Reporting</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">A "no-blame" internal culture for reporting AI incidents, failures, and near-misses shall be fostered.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">All "serious incidents"—defined as "situations in which AI systems caused, or very nearly caused, real-world harm"—shall be immediately reported to the ARMO and the AIRB.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1">To promote collective ecosystem safety, all confirmed "serious incidents" shall be (anonymized and redacted for security) submitted to the public <strong class="text-white">AI Incident Database (AIID)</strong>.</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This is the "public accountability" mechanism (Pillar 4.4). It is modeled directly on the highly successful safety reporting systems in aviation and computer security. The purpose is not to "shame" the organization, but to "learn from experience so we can prevent or mitigate bad outcomes". Mandating this "no-blame" internal culture and "high-accountability" external reporting is a hallmark of a mature, "100-point" safety framework.</p>
+                            </blockquote>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 6.4: Internal Enforcement</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">Non-compliance with this Constitution shall be enforced by the AIRB as follows:</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <div>
+                                        <p><strong class="text-white">Tier 1 Violation:</strong> Any project in breach of Article I (Prohibitions).</p>
+                                        <p class="mt-1"><strong class="text-amber-400">Consequence:</strong> Immediate, mandatory project termination and a full, binding review of the responsible division by the AIRB.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <div>
+                                        <p><strong class="text-white">Tier 2 Violation:</strong> Any High-Risk system found non-compliant with Articles III, IV, or V (e.g., failure of data governance, failure of assurance).</p>
+                                        <p class="mt-1"><strong class="text-amber-400">Consequence:</strong> Immediate suspension of the project/deployment and a mandatory re-audit, with binding modifications required by the AIRB.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <div>
+                                        <p><strong class="text-white">Tier 3 Violation:</strong> Providing incorrect or misleading information to the AIRB or auditors.</p>
+                                        <p class="mt-1"><strong class="text-amber-400">Consequence:</strong> Formal personnel-level accountability and a binding review.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This Article operationalizes Pillar 4.1. It internalizes the logic and severity of the EU AI Act's penalty structure and makes them binding internal policy. This gives the AIRB (Art. 2.2) its "teeth."</p>
+                            </blockquote>
+                        </section>
+                    </article>
+
+                    <!-- Article VII -->
+                    <article>
+                        <h2 class="text-2xl font-bold text-white mt-16 mb-6 pb-2 border-b border-slate-700">Article VII: Frontier Model & Responsible Scaling</h2>
+                        
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 7.1: Responsible Scaling Levels (RSLs)</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">This Constitution establishes a <strong class="text-white">Responsible Scaling Level (RSL)</strong> protocol to govern the development of "frontier" or general-purpose AI models, whose capabilities may evolve and emerge unpredictably. This protocol is based on the "AI Safety Level" (ASL) framework and is designed to be "proportional" and "iterative".</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1"><strong class="text-white">RSL-1 (Benign):</strong> Models with no meaningful catastrophic risk.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1"><strong class="text-white">RSL-2 (Early Misuse Potential):</strong> Models showing early signs of dangerous capabilities (e.g., unreliable CBRN information).</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1"><strong class="text-white">RSL-3 (Catastrophic Misuse Risk):</strong> Models that <strong class="text-white">substantially increase</strong> the risk of catastrophic misuse (e.g., providing useful CBRN instructions) or show low-level autonomous capabilities.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(d)</span>
+                                    <p class="flex-1"><strong class="text-white">RSL-4 (Autonomous Risk):</strong> Models with qualitatively higher autonomous capabilities or catastrophic potential.</p>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 7.2: The Gating Mechanism</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">All current models must meet, at minimum, the <strong class="text-white">RSL-2 Deployment and Security Standards</strong>, including rigorous internal red teaming and security hardening.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">The training or deployment of a model at a higher RSL (e.g., moving from RSL-2 to RSL-3) is <strong class="text-white">prohibited</strong> until the corresponding, stricter RSL-3 safeguards (e.g., external independent auditing, enhanced security, runtime assurance) have been:</p>
+                                    <ul class="list-none space-y-2 pl-6 mt-2">
+                                        <li class="flex items-start"><span class="mr-2 text-slate-400">i.</span><p>Developed and implemented;</p></li>
+                                        <li class="flex items-start"><span class="mr-2 text-slate-400">ii.</span><p>Independently audited and validated; and</p></li>
+                                        <li class="flex items-start"><span class="mr-2 text-slate-400">iii.</span><p>Certified as "met" by the AI Review Board (AIRB).</p></li>
+                                    </ul>
+                                </li>
+                                 <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1">The triggers for these levels shall be based on <strong class="text-white">emergent capabilities</strong> (e.g., performance on CBRN or autonomy benchmarks), not on static or lagging metrics like compute.</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This Article is the "living document" mechanism forschnical evolution (Pillar 5.2). It is the single most important article for governing future risk. It directly adopts the "Responsible Scaling Policy" (RSP) logic pioneered by Anthropic. Section 7.2 (The Gating Mechanism) is the key. It makes safety a precondition for innovation, not an afterthought. It gates scaling. This "capability-based" (not compute-based) trigger system is "future-proof." It does not matter how the model becomes dangerous; as soon as it can (as proven by an audit), the next level of safeguards is required before scaling can continue. This is the definition of a "100-point" adaptive framework.</p>
+                            </blockquote>
+                        </section>
+                    </article>
+
+                    <!-- Article VIII -->
+                    <article>
+                        <h2 class="text-2xl font-bold text-white mt-16 mb-6 pb-2 border-b border-slate-700">Article VIII: Amendment & Ratification</h2>
+                        
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 8.1: Formal Amendment Process</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">This Constitution may be amended by a, ensuring it remains a "living document".</p>
+                        </section>
+
+                        <section>
+                            <h3 class="text-xl font-semibold text-sky-300 mt-8 mb-4">Section 8.2: Collective Constitutional AI</h3>
+                            <p class="mb-6 text-slate-300 leading-relaxed">This amendment process shall be informed by a periodics<strong class="text-white">"Collective Constitutional AI"</strong> process.</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(a)</span>
+                                    <p class="flex-1">At least biannually, the Multi-Stakeholder Forum (Art. 2.3) shall be convened for a structured deliberation on the principles and prohibitions of this Constitution.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(b)</span>
+                                    <p class="flex-1">This process, modeled on "collective intelligence", shall review public and expert input to determine if the Constitution's values remain aligned with evolving societal norms.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="font-mono text-sm bg-slate-700 text-sky-300 rounded-md w-6 h-6 flex-shrink-0 flex items-center justify-center mr-4 mt-1">(c)</span>
+                                    <p class="flex-1">The findings of this process shall be delivered to the AIRB as a formal "Recommendation for Amendment."</p>
+                                </li>
+                            </ul>
+                            <blockquote class="my-6 p-4 bg-slate-800 border-l-4 border-sky-500 rounded-r-lg shadow-lg expert-annotation">
+                                <p class="mb-2"><strong class="font-semibold text-sky-400 not-italic">Expert Annotation:</strong></p>
+                                <p class="text-slate-300 text-sm leading-relaxed">This final Article is the "living document" mechanism for ethical evolution (Pillar 5.3). Section 8.1 provides the standard legal mechanism for change. Section 8.2 is the "100-point" innovation. It adopts the governance concept of "Constitutional AI" and scales it to a "Collective" (public) level. This Article ensures the Constitution's values do not become static. It creates a formal, democratic feedback loop that allows the public and civil society to participate in updating the organization's governing principles. This ensures long-term public trust and ethical legitimacy, making the framework truly "adaptive."</p>
+                            </blockquote>
+                        </section>
+                    </article>
+
+                </div> <!-- end .space-y-8 -->
+            </div> <!-- end .container -->
+        </section>
+
+        <!-- Get Involved Section -->
+        <section id="get-involved" class="py-24 sm:py-32 bg-slate-900">
+            <div class="container mx-auto max-w-4xl px-4 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Get Involved</h2>
+                <p class="text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto mb-10">
+                    This framework is an open, collaborative effort. We are actively seeking partners from academia, industry, civil society, and policy to help refine, promote, and implement these standards.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <div class="bg-slate-800 p-6 rounded-lg border border-slate-700 flex-1">
+                        <h3 class="text-xl font-semibold text-sky-400 mb-3">For Organizations</h3>
+                        <p class="text-slate-300 text-sm">Learn how to adopt and implement the Constitution in your AI governance lifecycle.</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-lg border border-slate-700 flex-1">
+                        <h3 class="text-xl font-semibold text-sky-400 mb-3">For Researchers</h3>
+                        <p class="text-slate-300 text-sm">Collaborate with us on technical assurance, auditing standards, and formal verification methods.</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-lg border border-slate-700 flex-1">
+                        <h3 class="text-xl font-semibold text-sky-400 mb-3">For Policy</h3>
+                        <p class="text-slate-300 text-sm">Use this framework as a 'gold standard' model for national and international AI regulation.</p>
+                    </div>
+                </div>
+                <a href="mailto:contact@constitutionai.org" class="inline-block mt-12 px-8 py-3 text-lg font-semibold text-white bg-sky-600 hover:bg-sky-500 rounded-lg shadow-lg transition-all transform hover:scale-105">
+                    Contact Us to Partner
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 border-t border-slate-700">
+        <div class="container mx-auto max-w-6xl px-4 py-12 text-center">
+            <a href="#home" class="text-lg font-bold text-white flex items-center justify-center gap-2">
+                <svg class="w-6 h-6 text-sky-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                </svg>
+                The Constitution AI Project
+            </a>
+            <p class="text-sm text-slate-400 mt-4">
+                A non-profit organization dedicated to the future of safe and trustworthy AI.
+            </p>
+            <p class="text-xs text-slate-500 mt-2">
+                &copy; <span id="copyright-year"></span> The Constitution AI Project. All rights reserved. This document is provided as an open-source model framework.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Dynamically set the copyright year
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
